@@ -17,7 +17,6 @@ Slug en Supabase: `bautizo-emma-juliette`. Mientras el evento no exista ahí, el
 
 - Nombre y datos de la persona contratante
 - Nombres de los papás y padrinos de Emma
-- Hora de inicio de la recepción
 - Fecha, hora y lugar de la sesión fotográfica previa
 - Fecha y forma de pago del anticipo
 - Alta del evento en Supabase y dominio
