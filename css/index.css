@@ -1,17 +1,268 @@
-* { box-sizing: border-box; margin: 0; }
-body { font: 1rem/1.6 Lato, sans-serif; background: #f4f7f5; color: #2c3b38; }
-a { color: #3f655d; }
-a:focus-visible { outline: 3px solid #b98a4a; outline-offset: 3px; }
-header { background: #5f7f78; color: #fff; text-align: center; padding: 4rem 1rem; }
-h1 { font: 400 clamp(3.4rem, 14vw, 6.5rem)/1.15 'Great Vibes', cursive; }
-.fecha { font-size: 1.15rem; margin-top: .5rem; }
-main { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.2rem; }
-.lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2.5rem; }
-h2 { font-size: 1.2rem; }
-nav { border-top: 1px solid #c9d6d1; }
-nav a { display: block; padding: 1.1rem .2rem; border-bottom: 1px solid #c9d6d1; text-decoration: none; }
-nav a:hover strong { text-decoration: underline; }
-nav strong { display: block; font-size: 1.1rem; }
-nav span { color: #52645f; }
-nav .principal strong { font-size: 1.4rem; }
-footer { text-align: center; padding: 1rem 1rem 4rem; font-size: .9rem; }
+:root{--wine:#6b1e2e;--wine-dark:#4a1220;--wine-soft:#8a3446;--rose:#c98a93;--blush:#f1dcd9;--paper:#f8e6e6;--paper-2:#f1d9da;--ink:#3b2a2e;--gold:#c6a15b;--gold-light:#ead6a0;--gold-dark:#9a7633;--line:rgba(107,30,46,.2);--script:"Great Vibes",cursive;--serif:"Cormorant Garamond",Georgia,serif;--caps:Cinzel,Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.12rem/1.6 var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#fdf2f2 0,transparent 60%),radial-gradient(ellipse at 50% 100%,#f2d6d8 0,transparent 55%),var(--paper)}
+body.is-locked{overflow:hidden}
+/* Papel con textura: grano fino + fibras alargadas */
+.paper-noise{position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .34 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .38 0 0 0 .2 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+.eyebrow{font:500 .7rem/1.6 var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+h2{font:400 clamp(2.6rem,9vw,3.8rem)/1.05 var(--script);color:var(--wine)}
+h2 i{font-style:normal}
+.section-pad{position:relative;padding:4.5rem 20px;max-width:640px;margin:0 auto;text-align:center}
+.section-pad>h2{margin:.5rem 0 1.6rem}
+.lead{max-width:520px;margin:0 auto;font:italic 400 1.22rem/1.65 var(--serif)}
+/* Separador dorado entre secciones */
+main>section+section:before{content:"";position:absolute;top:0;left:50%;width:120px;height:14px;transform:translateX(-50%);background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 50% 50%,transparent 5px,#000 5.5px)}
+main>section+section:after{content:"";position:absolute;top:3px;left:50%;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--gold)}
+main>section[hidden]{display:none}
+main>section.personalized:before,main>section.personalized:after{display:none}
+
+/* ── Sobre de entrada ── */
+.invitation-gate{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);perspective:1200px;transition:opacity .8s ease;overflow:hidden;padding:20px}
+.invitation-gate:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fdf1f1 0,transparent 65%)}
+.gate-floral{position:absolute;width:min(62vw,420px);pointer-events:none;opacity:.95}
+.gate-floral-a{top:-9%;right:-14%;transform:rotate(8deg)}
+.gate-floral-b{bottom:-10%;left:-16%;transform:rotate(188deg)}
+.gate-copy{position:relative;text-align:center;margin-bottom:2rem}
+.gate-copy{max-width:100%}.gate-copy h1{font:400 clamp(3rem,13vw,5.6rem)/1.05 var(--script);color:var(--wine);text-wrap:balance}
+.gate-copy h1 i{font-style:normal;color:var(--gold-dark);font-size:.75em}
+.gate-copy .eyebrow{margin-top:.4rem}.gate-copy,.open-label{transition:opacity .5s}.is-opening .gate-copy,.is-opening .open-label{opacity:0;animation:none}
+.envelope{width:min(80vw,420px);aspect-ratio:1.48;position:relative;border:0;background:transparent;cursor:pointer;transform-style:preserve-3d;filter:drop-shadow(0 22px 26px rgba(74,18,32,.28))}
+.envelope span{position:absolute;display:block}
+.envelope-shadow{inset:22% 5% -5%;background:rgba(74,18,32,.3);filter:blur(28px);border-radius:50%}
+.envelope-back{inset:0;background:var(--wine-dark);border-radius:4px}
+.envelope-card{left:7%;right:7%;bottom:4%;height:90%;z-index:1;background:var(--paper);display:flex!important;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s}
+.envelope-card:after{content:"";position:absolute;inset:9px;border:1px solid var(--gold)}
+.envelope-card small,.envelope-card em{font:500 .58rem var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--wine);font-style:normal}
+.envelope-card strong{font:400 clamp(2.4rem,9vw,3.8rem) var(--script);color:var(--wine);margin:.3rem}
+.envelope-card strong i{font-style:normal;color:var(--gold-dark)}
+.envelope-front{inset:0;z-index:3;border-radius:4px;background:linear-gradient(27deg,#5a1828 49.5%,transparent 50%),linear-gradient(333deg,#6b1e2e 49.5%,transparent 50%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.envelope-flap{inset:0;z-index:4;background:linear-gradient(160deg,#7d2639,#5a1828);clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.wax-seal{z-index:5;width:78px;height:78px;left:calc(50% - 39px);top:calc(55% - 39px);border-radius:50%;display:grid!important;place-items:center;background:radial-gradient(circle at 35% 28%,#f6e5b4,#d9b46a 45%,#a8813c 80%);box-shadow:0 5px 12px rgba(40,10,15,.45),inset 0 0 0 5px rgba(255,255,255,.18),inset 0 0 0 7px rgba(120,85,30,.3);transition:transform .45s,opacity .3s}
+.wax-seal:before,.wax-seal:after{content:"";position:absolute;inset:-5px;border:2px solid rgba(168,129,60,.55);border-radius:46% 54% 48% 52%}
+.wax-seal:after{inset:9px;border-width:1px}
+.wax-seal b{font:400 1.7rem var(--script);color:#6e4c17}
+.envelope:hover .wax-seal{transform:scale(1.07) rotate(-4deg)}
+.is-opening .wax-seal{transform:scale(.2)!important;opacity:0}
+.is-opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+.is-opening .envelope-card{transform:translateY(-48%)}
+.invitation-gate.is-open{opacity:0;pointer-events:none}
+.open-label{position:relative;margin-top:2.2rem;background:transparent;border:0;padding:.4rem;color:var(--ink);font:italic 400 1.05rem var(--serif);cursor:pointer;animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{opacity:.45}}
+
+/* ── Portada ── */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 20px 5rem;overflow:hidden}
+.floral{position:absolute;pointer-events:none;z-index:0}
+.floral-top{width:min(70vw,520px);right:-18%;top:-8%;transform:rotate(6deg)}
+.floral-bottom{width:min(60vw,440px);left:-18%;bottom:-6%;transform:rotate(190deg)}
+.hero>*:not(.floral){position:relative;z-index:1}
+.hero-kicker{font:500 clamp(.8rem,2.4vw,.95rem) var(--caps);letter-spacing:.2em;text-transform:uppercase;margin:1rem 0 .4rem;color:var(--ink)}
+.hero-kicker span{font:400 1.6em var(--script);text-transform:none;letter-spacing:0;color:var(--gold-dark)}
+.hero h1{font:400 clamp(4.6rem,19vw,8.5rem)/.85 var(--script);color:var(--wine)}
+.hero h1 span{display:block}
+.hero h1 b{display:block;font-weight:400;font-size:.5em;color:var(--gold-dark);line-height:1}
+.surnames{font:500 clamp(.6rem,1.8vw,.72rem) var(--caps);text-transform:uppercase;letter-spacing:.26em;margin-top:1.6rem}
+.date-lockup{margin-top:2.4rem;color:var(--wine)}
+.dl-month{display:block;font:400 2.2rem/1 var(--script);color:var(--ink)}
+.dl-row{display:flex;align-items:center;justify-content:center;gap:.9rem}
+.dl-row span{font:500 .72rem var(--caps);letter-spacing:.22em;text-transform:uppercase;padding:.3rem 0;border-block:1px solid var(--gold);min-width:84px}
+.dl-row strong{font:500 4.6rem/1 var(--serif)}
+.scroll-cue{position:absolute!important;bottom:1.6rem;color:var(--ink);text-decoration:none;font:500 .62rem var(--caps);text-transform:uppercase;letter-spacing:.2em}
+.scroll-cue i{margin-left:.5rem;color:var(--gold-dark)}
+
+/* ── Texto de invitación ── */
+.story blockquote{margin:2.4rem auto 0;max-width:520px;padding:0 .5rem;font:italic 400 1.3rem/1.6 var(--serif);color:var(--wine)}
+.story blockquote:before{content:"";display:block;width:48px;height:1px;margin:0 auto 1.4rem;background:var(--gold)}
+
+/* ── Nuestra canción (video oficial de YouTube) ── */
+.song h2{margin:.4rem 0 .1rem}
+.song-artist{font:500 .8rem var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:1.6rem}
+.song-frame{position:relative;max-width:480px;margin:0 auto;aspect-ratio:16/9;padding:6px;border:1px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.4);box-shadow:0 14px 30px rgba(74,18,32,.18)}
+.song-frame iframe,.song-frame #ytPlayer{width:100%;height:100%;border:0;border-radius:9px;display:block}
+.song-note{margin-top:.9rem;font-style:italic;font-size:.95rem;opacity:.7}
+
+/* ── Cuenta regresiva ── */
+.count-intro h2{margin:.2rem 0 1rem;font-size:clamp(3rem,11vw,4.2rem)}
+.countdown{display:flex;justify-content:center;align-items:flex-start;max-width:440px;margin:0 auto}
+.countdown div{position:relative;flex:1;padding:0 .2rem}
+.countdown div+div:before{content:":";position:absolute;left:-.18em;top:.05em;font:500 clamp(2.2rem,9vw,3rem)/1 var(--serif);color:var(--gold-dark)}
+.countdown strong{display:block;font:500 clamp(2.4rem,10vw,3.4rem)/1 var(--serif);color:var(--wine);font-variant-numeric:tabular-nums}
+.countdown span{display:block;margin-top:.5rem;font:500 .56rem var(--caps);letter-spacing:.18em;text-transform:uppercase}
+.countdown strong.tick{animation:tick .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes tick{0%{transform:translateY(-.25em);opacity:.2;filter:blur(2px)}100%{transform:none;opacity:1;filter:none}}
+.event-started{flex:1;padding:1.4rem;font:400 2.4rem var(--script);color:var(--wine)}
+
+/* ── Tarjetas vino (itinerario, regalos, bienvenida) ── */
+.card-list{display:grid;gap:3.2rem;max-width:420px;margin:3rem auto 0}
+.info-card,.personalized,.rsvp-inner{position:relative;background:linear-gradient(170deg,var(--wine-soft) -20%,var(--wine) 35%,var(--wine-dark));color:#fbf3ea;border-radius:22px 22px 14px 14px;box-shadow:0 14px 30px rgba(74,18,32,.22)}
+.info-card{padding:3.2rem 1.6rem 1.8rem}
+.info-card:after,.rsvp-inner:after{content:"";position:absolute;inset:7px;border:1px solid rgba(234,214,160,.35);border-radius:17px 17px 10px 10px;pointer-events:none}
+.info-icon{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--wine);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--gold);color:var(--gold-light);font-size:1.35rem;z-index:1}
+.info-kicker{font:500 .64rem var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.3rem}
+.info-card h3{font:400 2.2rem/1.1 var(--script);color:#fff;margin-bottom:.7rem}
+.info-card p:not(.info-kicker){font-size:1.08rem;line-height:1.5}
+.info-time{font:500 .82rem/1.5 var(--caps)!important;letter-spacing:.1em;color:var(--gold-light);margin-bottom:.2rem}
+.gold-button{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.55rem 1.6rem;border:0;border-radius:6px;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));color:var(--wine-dark);font:600 .66rem var(--caps);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer}
+
+/* ── Bienvenida personalizada ── */
+.personalized{max-width:440px;margin:3.5rem auto 1rem;padding:2.4rem 1.6rem}
+.personalized .eyebrow{color:var(--gold-light)}
+.personalized h2{font-size:clamp(2.2rem,8vw,3rem);color:#fff;margin:.6rem 0 1rem}
+.personalized p{color:#fbf3ea}
+.pass-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.pass-badge{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:.45rem 1.1rem;font:500 .8rem var(--caps);letter-spacing:.08em}
+.pass-badge[hidden]{display:none}
+.pass-badge i{margin-right:.4rem;color:var(--gold-light)}
+
+/* ── Familia ── */
+.family-frame{max-width:460px;margin:auto;border:1px solid var(--gold);padding:2.6rem 1.6rem;position:relative;background:rgba(255,255,255,.3)}
+.family-frame:before,.family-frame:after{content:"";position:absolute;width:26px;height:26px;border-color:var(--gold-dark)}
+.family-frame:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}
+.family-frame:after{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid}
+.monogram{display:block;font:400 3.4rem/1 var(--script);color:var(--gold-dark);margin-bottom:1rem}
+.family-frame .info-kicker{color:var(--wine)}
+.family-frame p:not(.info-kicker){font-size:1.25rem;line-height:1.55}
+.family-frame em{font:400 1.5rem var(--script);color:var(--gold-dark);font-style:normal}
+.family-divider{display:block;width:40px;height:1px;background:var(--gold);margin:1.6rem auto}
+
+/* ── Confirmación ── */
+.rsvp-inner{max-width:460px;margin:2.6rem auto 0;padding:3.4rem 1.5rem 2rem;text-align:left}
+.rsvp-inner>.info-icon{top:0;transform:translate(-50%,-40%)}
+.rsvp{overflow:visible}
+.rsvp .floral-rsvp{width:240px;right:-90px;top:-70px;opacity:.85;transform:rotate(15deg)}
+.rsvp-inner>*:not(.floral):not(.info-icon){position:relative}
+.rsvp-inner .eyebrow{color:var(--gold-light);text-align:center}
+.rsvp-inner h2{color:#fff;text-align:center;font-size:clamp(2.2rem,8vw,3rem);margin:.4rem 0 .6rem}
+.rsvp-inner>p{text-align:center;font-style:italic;line-height:1.55;margin-bottom:.4rem}
+form{margin-top:1.4rem}
+label{display:block;font:500 .62rem var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);margin-bottom:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+input,select,textarea{display:block;width:100%;margin-top:.4rem;background:rgba(255,255,255,.08);border:1px solid rgba(234,214,160,.4);border-radius:6px;color:#fff;padding:.85rem;font:400 .95rem var(--sans);outline:none;text-transform:none;letter-spacing:0}
+select option{color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-light);box-shadow:0 0 0 2px rgba(234,214,160,.2)}
+select:disabled{opacity:.45}
+textarea{resize:vertical}
+.primary-button{width:100%;display:flex;justify-content:center;align-items:center;gap:.6rem;border:0;border-radius:6px;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));color:var(--wine-dark);padding:1rem;font:600 .72rem var(--caps);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.primary-button:hover i{transform:translateX(4px)}
+.primary-button i{transition:.2s}
+.success-message{margin-top:1.4rem;padding:1.4rem;border:1px solid var(--gold);border-radius:8px;text-align:center}
+.success-message[hidden]{display:none}
+.success-message p{line-height:1.6}
+.success-title{font:400 2rem var(--script);color:#fff;margin-bottom:.4rem}
+.success-title i{color:var(--gold-light);margin-right:.4rem;font-size:.6em;vertical-align:middle}
+.success-quote{font-style:italic;opacity:.85;margin-top:.7rem}
+.link-button{margin-top:1rem;background:transparent;border:0;border-bottom:1px solid var(--gold-light);padding:.3rem 0;color:var(--gold-light);font:500 .62rem var(--caps);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+
+/* ── Pase con QR ── */
+.pass-section h2{margin:.5rem 0 2rem}
+.pass-card{max-width:340px;margin:auto;background:#fff6f6;border:1px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 18px 36px rgba(74,18,32,.16)}
+.pass-head{display:flex;justify-content:space-between;align-items:center;background:var(--wine);color:#fbf3ea;padding:.8rem 1.2rem}
+.pass-head span{font:500 .6rem var(--caps);letter-spacing:.22em;text-transform:uppercase}
+.pass-head b{font:400 1.6rem/1 var(--script);color:var(--gold-light)}
+.pass-body{padding:1.4rem 1.2rem .6rem}
+.pass-name{font:400 2.3rem/1.1 var(--script);color:var(--wine)}
+.pass-data{display:flex;justify-content:center;margin:1rem 0;border-block:1px solid var(--line)}
+.pass-data>div{flex:1;padding:.7rem .4rem}
+.pass-data>div+div{border-left:1px solid var(--line)}
+.pass-data>div[hidden]{display:none}
+.pass-data span{display:block;font:500 .56rem var(--caps);letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.pass-data strong{font:500 1.9rem var(--serif)}
+#paseQR{display:flex;justify-content:center;padding:.4rem 0 .8rem}
+#paseQR img,#paseQR canvas{padding:8px;background:#fff}
+.pass-foot{border-top:1px dashed var(--line);padding:.8rem;font:500 .58rem var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+.pass-note{max-width:340px;margin:1.2rem auto 0;font-style:italic;line-height:1.5;opacity:.8}
+
+/* ── Compartir y pie ── */
+.share-actions{display:flex;justify-content:center;gap:.8rem}
+.share-actions button{width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.4);color:var(--wine);font-size:1.05rem;cursor:pointer;transition:.2s}
+.share-actions button:hover{background:var(--wine);color:var(--gold-light);transform:translateY(-3px)}
+footer{text-align:center;padding:3.4rem 1rem;background:var(--wine-dark);color:#fbf3ea;margin-top:2rem}
+.footer-monogram{font:400 2.8rem var(--script);color:var(--gold-light)}
+footer p{font:italic 400 1.2rem var(--serif);margin:.6rem}
+footer small{font:400 .66rem/1.8 var(--sans);opacity:.6}
+
+.music-toggle{position:fixed;z-index:80;right:16px;bottom:16px;display:flex;align-items:center;gap:.5rem;padding:.65rem .9rem;border:1px solid var(--gold);border-radius:999px;background:rgba(74,18,32,.9);backdrop-filter:blur(10px);color:#fbf3ea;font:500 .56rem var(--caps);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s}
+.music-toggle.is-visible{opacity:1;pointer-events:auto;transform:none}
+.music-toggle i{color:var(--gold-light)}
+.music-toggle.is-playing i{animation:musicPulse 1.8s ease-in-out infinite}
+@keyframes musicPulse{50%{transform:scale(1.18)}}
+
+@media(max-width:520px){.section-pad{padding:4rem 16px}.form-row{grid-template-columns:1fr}.dl-row{gap:.6rem}.dl-row span{min-width:72px;font-size:.64rem}.dl-row strong{font-size:3.9rem}.hero{padding-top:9rem}.floral-top{width:62vw;right:-22%;top:-2%}.floral-bottom{width:56vw;left:-24%;bottom:-2%}.gate-floral{width:78vw}.gate-floral-a{right:-30%}.gate-floral-b{left:-32%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envelope *,.invitation-gate{transition-duration:.01ms!important}.open-label{animation:none}}
+
+/* ============================================================
+   MOVIMIENTO — cada elemento con su propio ritmo
+   ============================================================ */
+/* Flores que se mecen: duración y retraso distintos para que nunca vayan al mismo tiempo */
+.floral-top,.gate-floral-a{transform-origin:85% 15%;animation:swayA 7.5s ease-in-out infinite}
+.floral-bottom,.gate-floral-b{transform-origin:15% 85%;animation:swayB 9s ease-in-out -2.5s infinite}
+@keyframes swayA{0%,100%{rotate:0deg;translate:0 0}50%{rotate:-2.4deg;translate:-4px 3px}}
+@keyframes swayB{0%,100%{rotate:0deg;translate:0 0}50%{rotate:2deg;translate:4px -3px}}
+
+/* Sobre que flota y sello con brillo */
+.envelope{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+.is-opening .envelope{animation-play-state:paused}
+.wax-seal b{position:relative;z-index:1}
+.wax-seal{background-size:100% 100%}
+.wax-seal:before{animation:sealRing 3s ease-in-out infinite}
+@keyframes sealRing{50%{transform:scale(1.08);opacity:.4}}
+.wax-seal i.shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:shine 3.6s ease-in-out 1s infinite}
+@keyframes shine{0%,55%{background-position:-150% 0}100%{background-position:150% 0}}
+
+/* Pétalos que caen, cada uno con su tamaño, velocidad y vaivén */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.petal{position:absolute;top:-40px;width:var(--s);height:calc(var(--s)*.8);border-radius:70% 0 70% 0;background:radial-gradient(ellipse at 30% 30%,var(--c1),var(--c2));opacity:0;animation:fall var(--d) linear var(--dl) infinite}
+.petal:after{content:"";position:absolute;inset:0;border-radius:inherit;animation:spin var(--sp) ease-in-out infinite alternate}
+@keyframes fall{0%{opacity:0;transform:translate(0,-5vh) rotate(0)}8%{opacity:.85}25%{transform:translate(var(--x1),25vh) rotate(110deg)}50%{transform:translate(var(--x2),50vh) rotate(200deg)}75%{transform:translate(var(--x1),75vh) rotate(290deg)}92%{opacity:.7}100%{opacity:0;transform:translate(var(--x2),105vh) rotate(380deg)}}
+.petal.gold{border-radius:50%;width:calc(var(--s)*.35);height:calc(var(--s)*.35);background:radial-gradient(circle,#fff6d8,var(--gold) 60%,transparent 70%);box-shadow:0 0 6px rgba(234,214,160,.9)}
+
+/* Aparecer al bajar */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.reveal.in{opacity:1;transform:none}
+.reveal.zoom{transform:scale(.92)}
+.reveal.zoom.in{transform:none}
+
+/* Títulos manuscritos que se "escriben" de izquierda a derecha */
+.write{clip-path:inset(-20% 100% -30% 0);transition:clip-path 1.8s cubic-bezier(.6,.1,.3,1);transition-delay:var(--rd,0s)}
+.write.in{clip-path:inset(-20% -5% -30% 0)}
+
+/* Tarjetas: flores en la esquina, ícono que late, brillo dorado */
+.info-card:before{content:"";position:absolute;width:150px;height:150px;top:-48px;right:-58px;background:url(../imagenes/invitacion/flores.webp) center/contain no-repeat;transform-origin:30% 70%;animation:swayA 8s ease-in-out infinite;z-index:2;pointer-events:none}
+.card-list>.info-card:nth-child(even):before{right:auto;left:-58px;transform:scaleX(-1);animation-duration:9.5s;animation-delay:-3s}
+.info-icon{animation:iconPulse 3.2s ease-in-out infinite}
+.card-list>.info-card:nth-child(even) .info-icon{animation-delay:-1.6s}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 0 0 rgba(198,161,91,.5)}50%{box-shadow:0 0 0 1px var(--gold),0 0 0 9px rgba(198,161,91,0)}}
+.gold-button,.primary-button{background-size:100% 100%;position:relative;overflow:hidden}
+.gold-button:after,.primary-button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%) -200% 0/200% 100% no-repeat;animation:shine 4s ease-in-out infinite}
+
+/* Monograma y adornos */
+.monogram{animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 14px rgba(198,161,91,.55)}}
+.hero h1 b{display:block;animation:amp 5s ease-in-out infinite}
+@keyframes amp{50%{transform:scale(1.08) rotate(-4deg)}}
+.dl-row strong{animation:glow 5s ease-in-out 1s infinite}
+.scroll-cue i{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+@media(max-width:520px){.info-card:before{width:120px;height:120px;top:-40px;right:-40px}.card-list>.info-card:nth-child(even):before{left:-40px}}
+@media(prefers-reduced-motion:reduce){.floral,.gate-floral,.envelope,.wax-seal:before,.wax-seal i.shine,.info-card:before,.info-icon,.gold-button:after,.primary-button:after,.monogram,.hero h1 b,.dl-row strong,.scroll-cue i{animation:none!important}.petals{display:none}.reveal,.write{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+
+/* Rosa bajito en letras y sobre, como lo pidió la clienta */
+:root{--wine:#c4607e;--wine-dark:#a8476a;--wine-soft:#dc8aa3;--line:rgba(196,96,126,.25)}
+.envelope{filter:drop-shadow(0 22px 26px rgba(196,96,126,.25))}
+.envelope-shadow{background:rgba(196,96,126,.25)}
+.envelope-back{background:#f0bccb}
+.envelope-front{background:linear-gradient(27deg,#f3c7d3 49.5%,transparent 50%),linear-gradient(333deg,#f6d2dc 49.5%,transparent 50%)}
+.envelope-flap{background:linear-gradient(160deg,#f9dde5,#efb8c8)}
+.envelope-card{background:#fff6f8}
+
+.map-link{display:inline-flex;align-items:center;gap:.4em;margin-top:.9rem;padding:.55em 1.2em;border:1px solid currentColor;border-radius:999px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit}
+.map-link:hover{opacity:.75}
+
+/* Ajustes de Emma: nombre libre de flores y flores inferiores dentro de la pantalla */
+.hero h1{margin-top:.28em}
+.floral-bottom,.gate-floral-b{transform-origin:50% 50%}
+@media(min-width:521px){.floral-top{width:min(38vw,430px);right:-6%;top:-5%}.floral-bottom{width:min(36vw,400px);left:-6%;bottom:-5%}}
+@media(min-width:521px) and (max-width:1000px){.floral-top,.floral-bottom{width:28vw}.gate-floral{width:34vw}.gate-floral-a{right:-8%;top:-7%}.gate-floral-b{left:-9%;bottom:-6%}}

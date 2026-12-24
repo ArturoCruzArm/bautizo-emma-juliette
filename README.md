@@ -2,7 +2,8 @@
 
 Sábado 9 de enero de 2027 · León, Gto. · Producciones Foro 7
 
-- `index.html`: inicio con lugares y enlaces
+- `index.html`: invitación para compartir (sin costos ni enlaces al contrato)
+- `panel.html`: enlaces internos a todas las páginas
 - `selector.html`: 50 impresiones 5×7 y 1 ampliación 11×14
 - `logistica.html` y `contrato.html`
 

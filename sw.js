@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'bautizo-emma-juliette-shell-v1';
+const CACHE_SHELL = 'bautizo-emma-juliette-shell-v2';
 const CACHE_IMAGES = 'bautizo-emma-juliette-images-v1';
 
 self.addEventListener('install', event => {
@@ -7,8 +7,6 @@ self.addEventListener('install', event => {
             cache.addAll([
                 './selector.html',
                 './index.html',
-                './contrato.html',
-                './logistica.html',
                 './css/selector.css',
                 './js/selector.js'
             ])
